@@ -7,7 +7,7 @@ UI test automation for the **Sauce Labs sample Android app (Swag Labs)** using *
 ## Tech stack
 
 - Python 3.10+
-- Appium 2/3 with the UiAutomator2 driver
+- Appium 4.1.0 with the UiAutomator2 10.8.6 driver
 - pytest, Appium-Python-Client, allure-pytest
 - Android Emulator (Android Studio)
 
@@ -46,8 +46,8 @@ UI test automation for the **Sauce Labs sample Android app (Swag Labs)** using *
 
 1. Install Appium and the driver:
    ```
-   npm install -g appium
-   appium driver install uiautomator2
+   npm install -g appium@4.1.0
+   appium driver install uiautomator2@10.8.6
    ```
 2. Download `Android.SauceLabs.Mobile.Sample.app.2.7.1.apk` from the [2.7.1 release](https://github.com/saucelabs/sample-app-mobile/releases) of `saucelabs/sample-app-mobile` and put it in the `apps/` folder.
 3. Create a virtual environment and install dependencies:
