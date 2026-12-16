@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# Reports
+allure-results/
+allure-report/
+
+# App under test (download separately, see README)
+apps/*.apk
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store

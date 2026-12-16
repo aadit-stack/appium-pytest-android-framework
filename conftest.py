@@ -1,0 +1,61 @@
+"""Shared fixtures and hooks for the Android test suite."""
+import os
+from pathlib import Path
+
+import allure
+import pytest
+from appium import webdriver
+from appium.options.android import UiAutomator2Options
+
+from utils.data import load
+
+ROOT = Path(__file__).resolve().parent
+APPIUM_URL = os.getenv("APPIUM_URL", "http://127.0.0.1:4723")
+APP_PATH = os.getenv(
+    "APP_PATH", str(ROOT / "apps" / "Android.SauceLabs.Mobile.Sample.app.2.7.1.apk")
+)
+DEVICE_NAME = os.getenv("DEVICE_NAME", "Android Emulator")
+
+
+@pytest.hookimpl(hookwrapper=True)
+def pytest_runtest_makereport(item, call):
+    """Store each phase's result on the test item so fixtures can see pass/fail."""
+    outcome = yield
+    report = outcome.get_result()
+    setattr(item, f"rep_{report.when}", report)
+
+
+@pytest.fixture
+def driver(request):
+    """Start a fresh Appium session for each test and attach a screenshot on failure."""
+    if not Path(APP_PATH).exists():
+        pytest.fail(
+            f"APK not found at {APP_PATH}. Download it (see README) or set APP_PATH.",
+            pytrace=False,
+        )
+
+    options = UiAutomator2Options()
+    options.platform_name = "Android"
+    options.device_name = DEVICE_NAME
+    options.app = APP_PATH
+    options.set_capability("appium:newCommandTimeout", 120)
+    options.set_capability("appium:autoGrantPermissions", True)
+
+    session = webdriver.Remote(APPIUM_URL, options=options)
+    try:
+        yield session
+        report = getattr(request.node, "rep_call", None)
+        if report is not None and report.failed:
+            allure.attach(
+                session.get_screenshot_as_png(),
+                name="screenshot_on_failure",
+                attachment_type=allure.attachment_type.PNG,
+            )
+    finally:
+        session.quit()
+
+
+@pytest.fixture(scope="session")
+def users():
+    """Test accounts and expected messages from data/users.json."""
+    return load("users")

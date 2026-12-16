@@ -1,0 +1,11 @@
+{
+  "valid": {"username": "standard_user", "password": "secret_sauce"},
+  "locked_out": {"username": "locked_out_user", "password": "secret_sauce"},
+  "problem": {"username": "problem_user", "password": "secret_sauce"},
+  "messages": {
+    "username_required": "Username is required",
+    "password_required": "Password is required",
+    "no_match": "Username and password do not match any user in this service.",
+    "locked_out": "Sorry, this user has been locked out."
+  }
+}
