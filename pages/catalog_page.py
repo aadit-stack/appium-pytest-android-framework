@@ -5,8 +5,7 @@ from pages.base_page import BasePage
 
 
 class CatalogPage(BasePage):
-    # TODO: confirm in Appium Inspector
-    TITLE = (AppiumBy.XPATH, '//android.widget.TextView[@text="PRODUCTS"]')
+    PRODUCT_LIST = (AppiumBy.ACCESSIBILITY_ID, "test-PRODUCTS")
 
     def is_loaded(self) -> bool:
-        return self.is_displayed(self.TITLE, timeout=10)
+        return self.is_displayed(self.PRODUCT_LIST, timeout=10)

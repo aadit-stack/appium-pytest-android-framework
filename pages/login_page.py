@@ -5,13 +5,12 @@ from pages.base_page import BasePage
 
 
 class LoginPage(BasePage):
-    # TODO: confirm all locators in Appium Inspector
     USERNAME = (AppiumBy.ACCESSIBILITY_ID, "test-Username")
     PASSWORD = (AppiumBy.ACCESSIBILITY_ID, "test-Password")
     LOGIN_BUTTON = (AppiumBy.ACCESSIBILITY_ID, "test-LOGIN")
     ERROR_MESSAGE = (
         AppiumBy.XPATH,
-        '//android.view.ViewGroup[@content-desc="test-Error message"]/android.widget.TextView',
+        '//*[@content-desc="test-Error message"]/android.widget.TextView',
     )
 
     def login(self, username: str, password: str):

@@ -1,5 +1,5 @@
 """Base page: shared waits and actions used by every page object."""
-from selenium.common.exceptions import TimeoutException, WebDriverException
+from selenium.common.exceptions import TimeoutException
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import WebDriverWait
 
@@ -19,7 +19,8 @@ class BasePage:
     def type_text(self, locator, text: str):
         element = self.find(locator)
         element.clear()
-        element.send_keys(text)
+        if text:
+            element.send_keys(text)
 
     def get_text(self, locator) -> str:
         return self.find(locator).text
@@ -35,7 +36,5 @@ class BasePage:
 
     def hide_keyboard(self):
         """Close the on-screen keyboard if it is open."""
-        try:
+        if self.driver.is_keyboard_shown():
             self.driver.hide_keyboard()
-        except WebDriverException:
-            pass

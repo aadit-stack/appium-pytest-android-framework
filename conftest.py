@@ -38,6 +38,9 @@ def driver(request):
     options.platform_name = "Android"
     options.device_name = DEVICE_NAME
     options.app = APP_PATH
+    # The launcher splash forwards to MainActivity during a cold start.
+    options.app_wait_activity = ".MainActivity"
+    options.app_wait_duration = 90000
     options.set_capability("appium:newCommandTimeout", 120)
     options.set_capability("appium:autoGrantPermissions", True)
 

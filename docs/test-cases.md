@@ -2,19 +2,19 @@
 
 App under test: Sauce Labs sample Android app (Swag Labs) v2.7.1, run on an Android emulator.
 
-**Status key:** `Coded` = automated, not yet verified against the app on the emulator. `Planned` = designed, not yet automated.
+**Status key:** `Passing` = the automated case passed on the emulator. `Coded` = automated, not yet verified against the app on the emulator. `Planned` = designed, not yet automated.
 Tests are marked `Smoke` (also part of the full `Regression` suite) or `Regression` only.
 
 | ID | Area | Scenario | Priority | Suite | Status |
 |---|---|---|---|---|---|
-| TC-LOGIN-01 | Login | Valid user logs in and sees the product catalog | High | Smoke | Coded |
-| TC-LOGIN-02 | Login | Locked-out user sees a locked-out error | High | Smoke | Coded |
-| TC-LOGIN-03 | Login | Wrong password shows a no-match error | High | Regression | Coded |
-| TC-LOGIN-04 | Login | Wrong username shows a no-match error | High | Regression | Coded |
-| TC-LOGIN-05 | Login | Empty username shows a "username required" error | Medium | Regression | Coded |
-| TC-LOGIN-06 | Login | Empty password shows a "password required" error | Medium | Regression | Coded |
-| TC-LOGIN-07 | Login | Both fields empty shows a "username required" error | Medium | Regression | Coded |
-| TC-LOGIN-08 | Login | problem_user can log in and reach the catalog | Low | Regression | Coded |
+| TC-LOGIN-01 | Login | Valid user logs in and sees the product catalog | High | Smoke | Passing |
+| TC-LOGIN-02 | Login | Locked-out user sees a locked-out error | High | Smoke | Passing |
+| TC-LOGIN-03 | Login | Wrong password shows a no-match error | High | Regression | Passing |
+| TC-LOGIN-04 | Login | Wrong username shows a no-match error | High | Regression | Passing |
+| TC-LOGIN-05 | Login | Empty username shows a "username required" error | Medium | Regression | Passing |
+| TC-LOGIN-06 | Login | Empty password shows a "password required" error | Medium | Regression | Passing |
+| TC-LOGIN-07 | Login | Both fields empty shows a "username required" error | Medium | Regression | Passing |
+| TC-LOGIN-08 | Login | problem_user can log in and reach the catalog | Low | Regression | Passing |
 | TC-CAT-01 | Catalog | Products load after login | High | Smoke | Planned |
 | TC-CAT-02 | Catalog | Sort by name A to Z | Medium | Regression | Planned |
 | TC-CAT-03 | Catalog | Sort by name Z to A | Medium | Regression | Planned |
