@@ -15,11 +15,11 @@ Tests are marked `Smoke` (also part of the full `Regression` suite) or `Regressi
 | TC-LOGIN-06 | Login | Empty password shows a "password required" error | Medium | Regression | Passing |
 | TC-LOGIN-07 | Login | Both fields empty shows a "username required" error | Medium | Regression | Passing |
 | TC-LOGIN-08 | Login | problem_user can log in and reach the catalog | Low | Regression | Passing |
-| TC-CAT-01 | Catalog | Products load after login | High | Smoke | Planned |
-| TC-CAT-02 | Catalog | Sort by name A to Z | Medium | Regression | Planned |
-| TC-CAT-03 | Catalog | Sort by name Z to A | Medium | Regression | Planned |
-| TC-CAT-04 | Catalog | Sort by price, low to high | Medium | Regression | Planned |
-| TC-CAT-05 | Catalog | Sort by price, high to low | Medium | Regression | Planned |
+| TC-CAT-01 | Catalog | Products load after login | High | Smoke | Passing |
+| TC-CAT-02 | Catalog | Sort by name A to Z | Medium | Regression | Passing |
+| TC-CAT-03 | Catalog | Sort by name Z to A | Medium | Regression | Passing |
+| TC-CAT-04 | Catalog | Sort by price, low to high | Medium | Regression | Passing |
+| TC-CAT-05 | Catalog | Sort by price, high to low | Medium | Regression | Passing |
 | TC-PDP-01 | Product details | Details screen shows name, price and description | Medium | Regression | Planned |
 | TC-PDP-02 | Product details | Add to cart from the details screen | Medium | Regression | Planned |
 | TC-PDP-03 | Product details | Back navigation returns to the catalog | Low | Regression | Planned |

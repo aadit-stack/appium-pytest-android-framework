@@ -38,3 +38,10 @@ class BasePage:
         """Close the on-screen keyboard if it is open."""
         if self.driver.is_keyboard_shown():
             self.driver.hide_keyboard()
+
+    def scroll_down(self, container):
+        """Scroll inside the list and return whether it can move farther."""
+        return self.driver.execute_script(
+            "mobile: scrollGesture",
+            {"elementId": self.find(container).id, "direction": "down", "percent": 0.65},
+        )

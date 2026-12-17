@@ -7,6 +7,8 @@ import pytest
 from appium import webdriver
 from appium.options.android import UiAutomator2Options
 
+from pages.catalog_page import CatalogPage
+from pages.login_page import LoginPage
 from utils.data import load
 
 ROOT = Path(__file__).resolve().parent
@@ -37,10 +39,13 @@ def driver(request):
     options = UiAutomator2Options()
     options.platform_name = "Android"
     options.device_name = DEVICE_NAME
+    if serial := os.getenv("ANDROID_SERIAL"):
+        options.udid = serial
     options.app = APP_PATH
     # The launcher splash forwards to MainActivity during a cold start.
     options.app_wait_activity = ".MainActivity"
     options.app_wait_duration = 90000
+    options.set_capability("appium:uiautomator2ServerLaunchTimeout", 90000)
     options.set_capability("appium:newCommandTimeout", 120)
     options.set_capability("appium:autoGrantPermissions", True)
 
@@ -62,3 +67,11 @@ def driver(request):
 def users():
     """Test accounts and expected messages from data/users.json."""
     return load("users")
+
+@pytest.fixture
+def catalog(driver, users):
+    """Log in as the standard user for a shopping test."""
+    LoginPage(driver).login(**users["valid"])
+    page = CatalogPage(driver)
+    page.find(page.PRODUCT_LIST)
+    return page
