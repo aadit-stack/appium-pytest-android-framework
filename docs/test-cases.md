@@ -23,12 +23,12 @@ Tests are marked `Smoke` (also part of the full `Regression` suite) or `Regressi
 | TC-PDP-01 | Product details | Details screen shows name, price and description | Medium | Regression | Passing |
 | TC-PDP-02 | Product details | Add to cart from the details screen | Medium | Regression | Passing |
 | TC-PDP-03 | Product details | Back navigation returns to the catalog | Low | Regression | Passing |
-| TC-CART-01 | Cart | Add one item to the cart | High | Smoke | Planned |
-| TC-CART-02 | Cart | Added item appears in the cart with the correct name and price | High | Smoke | Planned |
-| TC-CART-03 | Cart | Add multiple items; cart badge shows the right count | Medium | Regression | Planned |
-| TC-CART-04 | Cart | Remove an item from the cart screen | Medium | Regression | Planned |
-| TC-CART-05 | Cart | Remove an item from the catalog screen | Medium | Regression | Planned |
-| TC-CART-06 | Cart | Empty cart state is shown correctly | Low | Regression | Planned |
+| TC-CART-01 | Cart | Add one item to the cart | High | Smoke | Passing |
+| TC-CART-02 | Cart | Added item appears in the cart with the correct name and price | High | Smoke | Passing |
+| TC-CART-03 | Cart | Add multiple items; cart badge shows the right count | Medium | Regression | Passing |
+| TC-CART-04 | Cart | Remove an item from the cart screen | Medium | Regression | Passing |
+| TC-CART-05 | Cart | Remove an item from the catalog screen | Medium | Regression | Passing |
+| TC-CART-06 | Cart | Empty cart state is shown correctly | Low | Regression | Passing |
 | TC-CO-01 | Checkout | Complete checkout with valid details (happy path) | High | Smoke | Planned |
 | TC-CO-02 | Checkout | Missing first name shows a validation error | Medium | Regression | Planned |
 | TC-CO-03 | Checkout | Missing last name shows a validation error | Medium | Regression | Planned |

@@ -39,3 +39,9 @@ class CatalogPage(BasePage):
     def open_product(self, name):
         title = (AppiumBy.XPATH, f'//*[@content-desc="test-Item title" and @text="{name}"]')
         self.scroll_to(title, self.PRODUCT_LIST).click()
+
+    def change_cart_item(self, name, action):
+        """Tap ADD TO CART or REMOVE in the card for this product."""
+        card = f'//*[@content-desc="test-Item" and .//*[@text="{name}"]]'
+        button = (AppiumBy.XPATH, f'{card}//*[@content-desc="test-{action}"]')
+        self.scroll_to(button, self.PRODUCT_LIST).click()
