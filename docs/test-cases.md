@@ -36,9 +36,9 @@ Tests are marked `Smoke` (also part of the full `Regression` suite) or `Regressi
 | TC-CO-05 | Checkout | Cancel from checkout returns to the catalog and preserves the cart | Low | Regression | Passing |
 | TC-CO-06 | Checkout | Order overview shows the correct item total | Medium | Regression | Passing |
 | TC-CO-07 | Checkout | Order complete screen is shown and Back Home returns to the catalog | High | Smoke | Passing |
-| TC-MENU-01 | Menu | Logout returns to the login screen | High | Smoke | Planned |
-| TC-MENU-02 | Menu | Reset App State empties the cart | Medium | Regression | Planned |
-| TC-MENU-03 | Menu | Menu opens and navigates to the catalog | Low | Regression | Planned |
+| TC-MENU-01 | Menu | Logout returns to the login screen | High | Smoke | Passing |
+| TC-MENU-02 | Menu | Reset App State empties the cart | Medium | Regression | Passing |
+| TC-MENU-03 | Menu | Menu opens and navigates to the catalog | Low | Regression | Passing |
 
 **Totals:** 32 test cases, 8 smoke.
 
