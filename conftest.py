@@ -7,6 +7,7 @@ import pytest
 from appium import webdriver
 from appium.options.android import UiAutomator2Options
 
+from pages.cart_page import CartPage
 from pages.catalog_page import CatalogPage
 from pages.login_page import LoginPage
 from utils.data import load
@@ -75,3 +76,7 @@ def catalog(driver, users):
     page = CatalogPage(driver)
     page.find(page.PRODUCT_LIST)
     return page
+
+@pytest.fixture
+def cart(driver):
+    return CartPage(driver)

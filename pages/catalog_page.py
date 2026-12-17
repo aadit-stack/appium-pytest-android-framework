@@ -35,3 +35,7 @@ class CatalogPage(BasePage):
             if not can_scroll:
                 return names
             can_scroll = self.scroll_down(self.PRODUCT_LIST)
+
+    def open_product(self, name):
+        title = (AppiumBy.XPATH, f'//*[@content-desc="test-Item title" and @text="{name}"]')
+        self.scroll_to(title, self.PRODUCT_LIST).click()

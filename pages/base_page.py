@@ -45,3 +45,14 @@ class BasePage:
             "mobile: scrollGesture",
             {"elementId": self.find(container).id, "direction": "down", "percent": 0.65},
         )
+
+    def scroll_to(self, locator, container):
+        """Find a visible control, scrolling its container down when needed."""
+        can_scroll = True
+        while True:
+            for element in self.driver.find_elements(*locator):
+                if element.is_displayed():
+                    return element
+            if not can_scroll:
+                return self.find(locator)
+            can_scroll = self.scroll_down(container)
