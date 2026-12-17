@@ -1,0 +1,54 @@
+name: Android tests
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '26'
+      - name: Install test tools and download Swag Labs
+        run: |
+          python -m pip install -r requirements.txt
+          npm install -g appium@4.1.0
+          appium driver install uiautomator2@10.8.6
+          apk=Android.SauceLabs.Mobile.Sample.app.2.7.1.apk
+          curl -fL --retry 3 "https://github.com/saucelabs/sample-app-mobile/releases/download/2.7.1/$apk" -o "apps/$apk"
+          echo "f1793404b21e2ea29c8e203ebc1b1fd16c685d701cfb405c243bfbb520e9bce6  apps/$apk" | sha256sum -c
+      - name: Enable emulator acceleration
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Start Appium
+        run: |
+          appium --address 127.0.0.1 --port 4723 > appium.log 2>&1 &
+          curl -fsS --retry 30 --retry-connrefused --retry-delay 1 http://127.0.0.1:4723/status
+      - name: Run smoke and regression tests
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          script: |
+            python -m pytest -m smoke --alluredir=allure-results/smoke
+            python -m pytest -m regression --alluredir=allure-results/regression
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-test-results
+          path: |
+            allure-results/
+            appium.log
