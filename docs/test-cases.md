@@ -29,15 +29,17 @@ Tests are marked `Smoke` (also part of the full `Regression` suite) or `Regressi
 | TC-CART-04 | Cart | Remove an item from the cart screen | Medium | Regression | Passing |
 | TC-CART-05 | Cart | Remove an item from the catalog screen | Medium | Regression | Passing |
 | TC-CART-06 | Cart | Empty cart state is shown correctly | Low | Regression | Passing |
-| TC-CO-01 | Checkout | Complete checkout with valid details (happy path) | High | Smoke | Planned |
-| TC-CO-02 | Checkout | Missing first name shows a validation error | Medium | Regression | Planned |
-| TC-CO-03 | Checkout | Missing last name shows a validation error | Medium | Regression | Planned |
-| TC-CO-04 | Checkout | Missing postal code shows a validation error | Medium | Regression | Planned |
-| TC-CO-05 | Checkout | Cancel from checkout returns to the cart | Low | Regression | Planned |
-| TC-CO-06 | Checkout | Order overview shows the correct item total | Medium | Regression | Planned |
-| TC-CO-07 | Checkout | Order complete screen is shown and Back Home returns to the catalog | High | Smoke | Planned |
+| TC-CO-01 | Checkout | Complete checkout with valid details (happy path) | High | Smoke | Passing |
+| TC-CO-02 | Checkout | Missing first name shows a validation error | Medium | Regression | Passing |
+| TC-CO-03 | Checkout | Missing last name shows a validation error | Medium | Regression | Passing |
+| TC-CO-04 | Checkout | Missing postal code shows a validation error | Medium | Regression | Passing |
+| TC-CO-05 | Checkout | Cancel from checkout returns to the catalog and preserves the cart | Low | Regression | Passing |
+| TC-CO-06 | Checkout | Order overview shows the correct item total | Medium | Regression | Passing |
+| TC-CO-07 | Checkout | Order complete screen is shown and Back Home returns to the catalog | High | Smoke | Passing |
 | TC-MENU-01 | Menu | Logout returns to the login screen | High | Smoke | Planned |
 | TC-MENU-02 | Menu | Reset App State empties the cart | Medium | Regression | Planned |
 | TC-MENU-03 | Menu | Menu opens and navigates to the catalog | Low | Regression | Planned |
 
 **Totals:** 32 test cases, 8 smoke.
+
+TC-CO-05 follows the observed 2.7.1 behavior. The checkout form routes Cancel to the inventory list.

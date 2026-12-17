@@ -1,0 +1,8 @@
+{
+  "address": {"first_name": "Ada", "last_name": "Smith", "postal_code": "12345"},
+  "validation": [
+    {"id": "TC-CO-02", "missing": "first_name", "message": "First Name is required"},
+    {"id": "TC-CO-03", "missing": "last_name", "message": "Last Name is required"},
+    {"id": "TC-CO-04", "missing": "postal_code", "message": "Postal Code is required"}
+  ]
+}
