@@ -24,7 +24,7 @@ UI test automation for the **Sauce Labs sample Android app (Swag Labs)** using *
 - [x] Checkout tests
 - [x] GitHub Actions workflow
 - [x] Menu tests
-- [ ] Complete exploratory coverage. [Session notes and remaining checks](docs/exploratory-charters.md)
+- [ ] Exploratory follow-up: compact details, notification recovery, and rapid taps completed. Landscape layout remains open. [Session notes and remaining checks](docs/exploratory-charters.md)
 - [x] Document observed defects with screenshots. [Bug reports](docs/bug-reports/)
 
 [Local test summary](docs/test-summary.md) ? [Passing GitHub Actions run](https://github.com/aadit-stack/appium-pytest-android-framework/actions/runs/50287567547)
