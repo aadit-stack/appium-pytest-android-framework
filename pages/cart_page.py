@@ -36,4 +36,10 @@ class CartPage(BasePage):
         self.wait.until(lambda driver: not driver.find_elements(*self.ITEM))
 
     def checkout(self):
-        self.scroll_to(self.CHECKOUT, self.CONTENT).click()
+        if not self.driver.find_elements(*self.CHECKOUT):
+            self.find((
+                AppiumBy.ANDROID_UIAUTOMATOR,
+                'new UiScrollable(new UiSelector().description("test-Cart Content"))'
+                '.scrollIntoView(new UiSelector().description("test-CHECKOUT"))',
+            ))
+        self.click(self.CHECKOUT)
