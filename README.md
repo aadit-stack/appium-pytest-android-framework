@@ -2,7 +2,7 @@
 
 UI test automation for the **Sauce Labs sample Android app (Swag Labs)** using **Python, Appium, pytest** and the **Page Object Model**, with Allure reporting.
 
-> **Status: work in progress.** The framework and the login tests are written. The remaining flows, CI and reporting are being added in small commits. See the roadmap below.
+> **Status:** All 32 documented cases passed in three consecutive full runs on the local Android emulator. Eight are smoke cases. The 32 cases use 27 pytest functions, with parameter sets for sorting and checkout validation.
 
 ## Tech stack
 
@@ -13,18 +13,21 @@ UI test automation for the **Sauce Labs sample Android app (Swag Labs)** using *
 
 ## Test scope
 
-32 planned test cases (8 smoke) across login, catalog, product details, cart, checkout and menu flows. The full list is in [docs/test-cases.md](docs/test-cases.md).
+32 automated cases (8 smoke) across login, catalog, product details, cart, checkout and menu flows. The full list is in [docs/test-cases.md](docs/test-cases.md).
 
 ## Roadmap
 
 - [x] Project structure, driver fixture, base page, screenshot on failure
 - [x] Login tests (8 cases)
-- [ ] Catalog and product details tests
-- [ ] Cart tests
-- [ ] Checkout tests
-- [ ] Menu tests
-- [ ] GitHub Actions workflow
-- [ ] Exploratory testing charters and bug reports
+- [x] Catalog and product details tests
+- [x] Cart tests
+- [x] Checkout tests
+- [x] GitHub Actions workflow
+- [x] Menu tests
+- [ ] Complete exploratory coverage. [Session notes and remaining checks](docs/exploratory-charters.md)
+- [x] Document observed defects with screenshots. [Bug reports](docs/bug-reports/)
+
+[Local test summary](docs/test-summary.md) ? [Passing GitHub Actions run](https://github.com/aadit-stack/appium-pytest-android-framework/actions/runs/50287567547)
 
 ## Project structure
 
@@ -42,7 +45,7 @@ UI test automation for the **Sauce Labs sample Android app (Swag Labs)** using *
 
 ## Setup (Windows)
 
-**Prerequisites:** Python 3.10+, JDK 17, Node.js (LTS), Android Studio with an emulator, `ANDROID_HOME` set.
+**Prerequisites:** Python 3.10+, JDK 17, Node.js 26, Android Studio with a 4 KB page-size emulator, `ANDROID_HOME` set.
 
 1. Install Appium and the driver:
    ```
@@ -68,7 +71,9 @@ UI test automation for the **Sauce Labs sample Android app (Swag Labs)** using *
    pytest tests/test_login.py # one file
    ```
 
-Optional settings (environment variables): `APP_PATH`, `APPIUM_URL`, `DEVICE_NAME`.
+On Windows, invoke pytest with `.\.venv\Scripts\python.exe -m pytest` if the virtual environment is not activated. Set `ANDROID_SERIAL` to select a particular connected emulator.
+
+Other optional environment variables include `APP_PATH`, `APPIUM_URL`, `DEVICE_NAME`.
 
 ## Reports
 
